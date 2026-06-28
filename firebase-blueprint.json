@@ -1,0 +1,79 @@
+{
+  "entities": {
+    "Category": {
+      "title": "Kategori",
+      "description": "Ürünlerin gruplandırıldığı kategoriler.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Kategori adı" }
+      },
+      "required": ["name"]
+    },
+    "Product": {
+      "title": "Ürün",
+      "description": "Stokta tutulan ürünler.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Ürün adı" },
+        "stock": { "type": "integer", "description": "Mevcut stok miktarı" },
+        "unitPrice": { "type": "number", "description": "Birim satış fiyatı" },
+        "purchasePrice": { "type": "number", "description": "Alış fiyatı" },
+        "categoryId": { "type": "string", "description": "Kategori referansı" }
+      },
+      "required": ["name", "stock", "unitPrice", "categoryId"]
+    },
+    "Movement": {
+      "title": "Hareket",
+      "description": "Stok giriş-çıkış hareketleri.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "description": "Ürün referansı" },
+        "productName": { "type": "string", "description": "İşlem anındaki ürün adı" },
+        "quantity": { "type": "integer", "description": "Değişim miktarı" },
+        "type": { "type": "string", "enum": ["Giriş", "Çıkış", "Azaltıldı", "Arttırıldı"], "description": "İşlem tipi" },
+        "date": { "type": "string", "format": "date-time", "description": "İşlem tarihi" }
+      },
+      "required": ["productId", "productName", "quantity", "type", "date"]
+    },
+    "Maintenance": {
+      "title": "Bakım Bilgisi",
+      "description": "Motor bakım periyotları ve önerilen ürünler.",
+      "type": "object",
+      "properties": {
+        "brand": { "type": "string", "description": "Marka" },
+        "model": { "type": "string", "description": "Model" },
+        "engineType": { "type": "string", "description": "Motor tipi" },
+        "oilFilterWithChange": { "type": "number", "description": "Yağ filtresi değişince" },
+        "oilFilterNoChange": { "type": "number", "description": "Yağ filtresi değişmeyince" },
+        "recommendedOilType": { "type": "string", "description": "Önerilen yağ türü" },
+        "oilChangePeriod": { "type": "string", "description": "Yağ değişim periyodu" },
+        "oilFilter": { "type": "string", "description": "Yağ filtresi" },
+        "airFilter": { "type": "string", "description": "Hava filtresi" },
+        "fuelFilter": { "type": "string", "description": "Yakıt filtresi" },
+        "recommendedOilBrands": { "type": "string", "description": "Önerilen yağ markaları" }
+      }
+    },
+    "Sale": {
+      "title": "Satış / İşlem",
+      "description": "Müşterilere yapılan satışlar ve işlemler.",
+      "type": "object",
+      "properties": {
+        "plate": { "type": "string", "description": "Araç plakası" },
+        "customerName": { "type": "string", "description": "Müşteri ad soyad" },
+        "operation": { "type": "string", "description": "Yapılan genel işlem" },
+        "items": { "type": "array", "description": "Satılan ürünler listesi" },
+        "discount": { "type": "number", "description": "İndirim oranı (%)" },
+        "hasVat": { "type": "boolean", "description": "KDV eklendi mi?" },
+        "totalPrice": { "type": "number", "description": "Hesaplanan toplam fiyat" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Oluşturulma tarihi" }
+      }
+    }
+  },
+  "firestore": {
+    "categories": { "schema": "Category", "description": "Kategoriler listesi" },
+    "products": { "schema": "Product", "description": "Ürün stokları" },
+    "movements": { "schema": "Movement", "description": "Hareket dökümü" },
+    "maintenance": { "schema": "Maintenance", "description": "Bakım kataloğu" },
+    "sales": { "schema": "Sale", "description": "Satış ve işlem kayıtları" }
+  }
+}
